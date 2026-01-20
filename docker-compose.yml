@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  hardhat-node:
+    build: .
+    command: npx hardhat node
+    ports:
+      - "8545:8545"
+
+  app:
+    build: .
+    depends_on:
+      - hardhat-node
+    environment:
+      - NETWORK=localhost
+    command: >
+      bash -c "sleep 5 && npx hardhat test --network localhost && npx hardhat run scripts/deploy.js --network localhost"
